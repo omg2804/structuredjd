@@ -1,9 +1,11 @@
-import { Briefcase, MapPin, TrendingUp } from 'lucide-react';
+import { Briefcase, MapPin, TrendingUp, BarChart } from 'lucide-react';
 import CircularProgress from '../CircularProgress';
+import SectionHeader from '../SectionHeader';
 
 export default function JDOverview() {
   return (
     <section id="overview" className="scroll-mt-8">
+      <SectionHeader icon={BarChart} title="JD Overview" />
       <div className="flex items-start justify-between gap-8">
         <div className="flex-1">
           <h1 className="text-3xl font-bold text-gray-900 mb-4">
