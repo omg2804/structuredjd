@@ -17,8 +17,8 @@ export default function ProjectPhasesSection() {
           <thead className="bg-[#1e3a8a] text-white">
             <tr>
               <th className="px-6 py-3 text-left text-sm font-semibold">Phase</th>
-              <th className="px-6 py-3 text-left text-sm font-semibold">Involvement</th>
-              <th className="px-6 py-3 text-left text-sm font-semibold">Experience Required</th>
+              <th className="px-6 py-3 text-left text-sm font-semibold">Focus</th>
+              <th className="px-6 py-3 text-left text-sm font-semibold">Expected Outputs</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200">

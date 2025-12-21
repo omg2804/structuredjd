@@ -13,10 +13,19 @@ export default function JDRequirements() {
     { area: 'Certifications', requirement: 'SAP TM Associate; Scrum', criticality: 'Nice-to-Have', notes: 'Not mandatory' },
   ];
 
+  const getBadgeStyle = (criticality: string) => {
+    if (criticality === 'Must-Have') {
+      return 'bg-[#3252D1]';
+    } else if (criticality === 'Nice-to-Have') {
+      return 'bg-[#4193B6]';
+    }
+    return 'bg-gray-200';
+  };
+
   return (
     <section id="requirements" className="scroll-mt-8">
       <SectionHeader icon={CheckSquare} title="JD Requirements" />
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+      <div className="overflow-hidden">
         <table className="w-full">
           <thead className="bg-[#1e3a8a] text-white">
             <tr>
@@ -32,13 +41,14 @@ export default function JDRequirements() {
                 <td className="px-6 py-4 text-sm text-gray-900 font-semibold">{req.area}</td>
                 <td className="px-6 py-4 text-sm text-gray-700">{req.requirement}</td>
                 <td className="px-6 py-4">
-                  <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
-                    req.criticality === 'Must-Have'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-cyan-500 text-white'
-                  }`}>
-                    {req.criticality}
-                  </span>
+                  <div className="flex items-center justify-center">
+                    <span 
+                      className={`inline-flex items-center justify-center w-[118px] h-8 rounded-[4px] text-sm font-semibold text-white ${getBadgeStyle(req.criticality)}`}
+                      style={{ paddingTop: '4px', paddingBottom: '4px' }}
+                    >
+                      {req.criticality}
+                    </span>
+                  </div>
                 </td>
                 <td className="px-6 py-4 text-sm text-gray-500">{req.notes}</td>
               </tr>

@@ -2,35 +2,50 @@ import { Server } from 'lucide-react';
 import SectionHeader from '../SectionHeader';
 
 export default function SystemsSection() {
-  const systems = [
-    { category: 'SAP System', details: 'ECC 6.0 / S/4HANA experience', notes: 'Must have hands-on experience' },
-    { category: 'Database', details: 'HANA, Oracle', notes: 'Understanding of database architecture' },
-    { category: 'Integration Tools', details: 'SAP PI/PO, Dell Boomi', notes: 'Integration experience preferred' },
-    { category: 'Deployment', details: 'On-premise and Cloud deployments', notes: 'Hybrid experience is a plus' },
+  const cards = [
+    {
+      title: 'Primary',
+      items: ['S/4HANA (public/private cloud)']
+    },
+    {
+      title: 'Secondary',
+      items: ['ECC on-prem (legacy lanes)']
+    },
+    {
+      title: 'Landscape',
+      items: ['TM, EWM, SD/MM, CPI/PO, Carrier APIs']
+    },
+    {
+      title: 'Methodology',
+      items: ['SAP Activate (Explore → Realize)', 'Agile / Scrum']
+    },
+    {
+      title: 'Delivery Model',
+      items: ['Implementation → Rollout → Support']
+    },
+    {
+      title: 'Work Model',
+      items: ['Hybrid', '2–3 days on-site']
+    }
   ];
 
   return (
     <section id="systems" className="scroll-mt-8">
       <SectionHeader icon={Server} title="Systems & Deployment" />
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-        <table className="w-full">
-          <thead className="bg-[#1e3a8a] text-white">
-            <tr>
-              <th className="px-6 py-3 text-left text-sm font-semibold">Category</th>
-              <th className="px-6 py-3 text-left text-sm font-semibold">Details</th>
-              <th className="px-6 py-3 text-left text-sm font-semibold">Notes</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            {systems.map((sys, index) => (
-              <tr key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                <td className="px-6 py-4 text-sm text-gray-900 font-medium">{sys.category}</td>
-                <td className="px-6 py-4 text-sm text-gray-700">{sys.details}</td>
-                <td className="px-6 py-4 text-sm text-gray-600 italic">{sys.notes}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {cards.map((card, index) => (
+          <div key={index} className="bg-gray-50 rounded-lg p-5 shadow-sm border border-gray-200 flex flex-col">
+            <h3 className="text-sm font-semibold text-gray-900 pb-2 mb-3 border-b border-gray-200">{card.title}</h3>
+            <ul className="space-y-2 text-sm text-gray-700 flex-1">
+              {card.items.map((item, itemIndex) => (
+                <li key={itemIndex} className="flex items-start gap-2 leading-relaxed">
+                  <span className="text-blue-600 mt-1 flex-shrink-0">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );

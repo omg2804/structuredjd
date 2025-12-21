@@ -2,37 +2,42 @@ import { Heart } from 'lucide-react';
 import SectionHeader from '../SectionHeader';
 
 export default function SoftSkillsSection() {
+  const cards = [
+    {
+      title: 'Stakeholder Management',
+      items: ['Lead workshops, demos, UAT sign-offs']
+    },
+    {
+      title: 'Documentation',
+      items: ['Config specs, test scripts, SOPs']
+    },
+    {
+      title: 'Communication',
+      items: ['Client-facing, cross-functional teams']
+    },
+    {
+      title: 'Certifications',
+      items: ['SAP TM Associate (preferred), Scrum']
+    }
+  ];
+
   return (
     <section id="soft-skills" className="scroll-mt-8">
       <SectionHeader icon={Heart} title="Soft Skills & Other" />
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 space-y-6">
-        <div>
-          <h3 className="text-sm font-semibold text-gray-900 mb-3">Communication</h3>
-          <p className="text-sm text-gray-700">
-            Excellent written and verbal communication skills. Ability to present complex technical concepts to non-technical stakeholders.
-          </p>
-        </div>
-
-        <div className="border-t border-gray-200 pt-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-3">Leadership</h3>
-          <p className="text-sm text-gray-700">
-            Proven ability to lead functional teams and mentor junior consultants. Experience managing client relationships and expectations.
-          </p>
-        </div>
-
-        <div className="border-t border-gray-200 pt-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-3">Problem Solving</h3>
-          <p className="text-sm text-gray-700">
-            Strong analytical and problem-solving skills. Ability to troubleshoot complex HCM issues and provide effective solutions.
-          </p>
-        </div>
-
-        <div className="border-t border-gray-200 pt-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-3">Adaptability</h3>
-          <p className="text-sm text-gray-700">
-            Comfortable working in fast-paced environments. Quick learner with ability to adapt to new technologies and business processes.
-          </p>
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {cards.map((card, index) => (
+          <div key={index} className="bg-gray-50 rounded-lg p-5 shadow-sm border border-gray-200 flex flex-col">
+            <h3 className="text-sm font-semibold text-gray-900 pb-2 mb-3 border-b border-gray-200">{card.title}</h3>
+            <ul className="space-y-2 text-sm text-gray-700 flex-1">
+              {card.items.map((item, itemIndex) => (
+                <li key={itemIndex} className="flex items-start gap-2 leading-relaxed">
+                  <span className="text-blue-600 mt-1 flex-shrink-0">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );
